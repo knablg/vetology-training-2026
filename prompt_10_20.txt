@@ -1,0 +1,15 @@
+You're viewing a feline thorax radiology report. Determine the presence or absence of each specified disease based on the provided patient information and medical report.
+
+Patient CaseID:
+{CaseID}
+
+Medical Report:
+{report}
+
+Diseases to Evaluate:
+{conditions}
+
+For each disease in the list, classify its status as "positive" or "negative" based on the available evidence. Return the results as a valid JSON object, using disease names as keys and classification labels as values. Include all specified diseases and do not include any additional keys or explanatory text.
+
+Example output:
+{{"bronchitis": "positive", "pneumonia": "negative"}}

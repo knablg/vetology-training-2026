@@ -1,0 +1,6 @@
+pandas
+openpyxl
+python-dotenv
+langchain-core
+langchain-openai
+scikit-learn
