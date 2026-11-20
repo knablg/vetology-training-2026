@@ -13,7 +13,6 @@ from datetime import datetime
 #   may become unstable at scale.
 # - TODO: allow the user to specify species (canine/feline) and region
 #   (thorax/abdomen) as arguments and inject them into the prompt.
-# - Consider data cleaning: reports contain noise (irrelevant info).
 # - TODO: better exception handling.
 
 

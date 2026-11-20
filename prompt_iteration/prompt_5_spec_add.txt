@@ -1,0 +1,25 @@
+You are viewing a {type} radiology report. Determine the presence or absence of each specified disease based on the provided medical report.
+
+Patient CaseID:
+{CaseID}
+
+Medical Report:
+{report}
+
+Diseases to Evaluate:
+{conditions}
+
+General Labeling Rules:
+- For each specified disease, classify it as either "positive" or "negative" based on the evidence provided in the report.
+- Return the results as a valid JSON object, with disease names as keys and classification labels ("positive" or "negative") as values. Include all specified diseases, and do not include any additional keys or explanatory text.
+- Mark as positive when the report indicates that a disease could still be present, even if it is not confirmed. This includes statements such as "could still be present" or "lack of evidence does not exclude the possibility of [disease]."
+
+Disease-specific Instructions:
+- diseased_lungs: Mark as positive if any abnormality is identified in the lungs.
+- bronchitis: A bronchial pulmonary pattern alone is not sufficient evidence of bronchitis. Mark as positive only when bronchitis is explicitly mentioned or otherwise clearly indicated in the report.
+- cardiomegaly: cardiomegaly refers to generalized enlargement, indicating both left and right sides are enlarged. When marking it as positive, you should also mark left and right sided positive.
+- left/right-sided cardiomegaly: Left(right) sided refers specifically to enlargement of the left(right) side of the heart.
+- lymphadenopathy: Mark as positive if any abnormality involving the lymph nodes is identified in the report, including lymphadenomegaly.
+
+Example output:
+{"bronchitis": "positive", "pneumonia": "negative"}
