@@ -12,9 +12,9 @@ load_dotenv()
 
 
 # Constants #
-BASE_URL = os.environ.get('ALIYUN_URL')
-API_KEY = os.environ.get('DASHSCOPE_API_KEY')
-MODEL = "qwen3.8-max-0902"
+BASE_URL = os.environ.get('PLAN_URL')
+API_KEY = os.environ.get('API_KEY')
+MODEL = "qwen3.8-flash"
 TEMPERATURE = 0
 
 SOURCES = {"human": (1, 2, 3), "ai": (5, 6, 7)}  
@@ -196,7 +196,7 @@ def label(data, source, template, conditions, client, args, cache):
         prompt = generate_prompt(template, case_id, report, 
                                  conditions, args.type)
 
-        key = make_key(MODEL, prompt)
+        key = make_key(prompt, MODEL)
         resp = cache.get(key)
         if resp is None:
             n_new += 1
@@ -319,7 +319,7 @@ def main():
     for source in sources:
         results[source] = label(data, source, template,
                                 conditions, client, args, cache)
-        results[source].to_excel(outdir / f"{source}_report_res.xlsx", index=False)
+        results[source].to_excel(outdir / f"{source}_report_res.xlsx", index=True)
     print("✅LLM responses are successfully saved")
 
     human = results.get("human")

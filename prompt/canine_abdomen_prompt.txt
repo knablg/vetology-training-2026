@@ -15,11 +15,8 @@ General Labeling Rules:
 - Mark as positive when the report indicates that a disease could still be present, even if it is not confirmed. This includes statements such as "could still be present" or "lack of evidence does not exclude the possibility of [disease]."
 
 Disease-specific Instructions:
-- diseased_lungs: Mark as positive if any abnormality is identified in the lungs.
-- bronchitis: A bronchial pulmonary pattern alone is not sufficient evidence of bronchitis. Mark as positive only when bronchitis is explicitly mentioned or otherwise clearly indicated in the report.
-- cardiomegaly: cardiomegaly refers to generalized enlargement, indicating both left and right sides are enlarged. When marking it as positive, you should also mark left and right sided positive.
-- left/right-sided cardiomegaly: Left(right) sided refers specifically to enlargement of the left(right) side of the heart.
-- lymphadenopathy: Mark as positive if any abnormality involving the lymph nodes is identified in the report, including lymphadenomegaly.
+- gastritis: For labeling purposes, classify gastroenteritis and gastroenterocolitis as positive for gastritis.
+- concerning liver_mass and splenic_mass: Treat neoplasia as a type of mass. Mark the corresponding disease as positive if neoplasia is suspected or considered possible in the liver or spleen, even if a mass is not explicitly described.
 
 Example output:
 {"bronchitis": "positive", "pneumonia": "negative"}
